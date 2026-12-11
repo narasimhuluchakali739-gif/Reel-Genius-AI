@@ -96,9 +96,16 @@ def health():
         redis_ok = bool(Redis.from_url(settings.redis_url, socket_connect_timeout=0.5, socket_timeout=0.5).ping())
     except RedisError:
         redis_ok = False
-    healthy = database_ok and (redis_ok or settings.environment == "development")
-    return {"status": "ok" if healthy else "degraded", "database": "ok" if database_ok else "unavailable",
-            "redis": "ok" if redis_ok else "unavailable", "mock_integrations": settings.mock_integrations}
+    healthy = database_ok and (redis_ok or settings.environment != "production")
+    return JSONResponse(
+        {
+            "status": "ok" if healthy else "degraded",
+            "database": "ok" if database_ok else "unavailable",
+            "redis": "ok" if redis_ok else "unavailable",
+            "mock_integrations": settings.mock_integrations,
+        },
+        status_code=200 if healthy else 503,
+    )
 
 
 v1 = "/api/v1"

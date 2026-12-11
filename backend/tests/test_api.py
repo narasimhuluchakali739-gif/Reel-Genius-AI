@@ -136,6 +136,17 @@ def test_content_ideas_and_classification_mock_mode(client, auth_headers, monkey
     assert client.post("/api/v1/ai/classify", headers=auth_headers, json={"title": "x" * 241}).status_code == 422
 
 
+def test_production_ai_endpoints_do_not_silently_return_mock_content(client, auth_headers, monkeypatch):
+    monkeypatch.setattr(settings, "environment", "production")
+    monkeypatch.setattr(settings, "openai_api_key", None)
+    caption = client.post("/api/v1/ai/captions", headers=auth_headers, json={"title": "A test reel"})
+    ideas = client.post("/api/v1/ai/ideas", headers=auth_headers, json={"topic": "A test reel"})
+    assert caption.status_code == 502
+    assert ideas.status_code == 502
+    assert "OPENAI_API_KEY" in caption.json()["detail"]
+    assert "OPENAI_API_KEY" in ideas.json()["detail"]
+
+
 def test_analytics_best_times_requires_history_and_groups_publish_slots(client, auth_headers):
     posts = [
         ("2026-12-07T18:00:00+00:00", 0.12),
@@ -376,3 +387,26 @@ def test_health_endpoint(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert "database" in response.json()
+
+
+def test_production_health_is_unavailable_when_redis_is_down(client, monkeypatch):
+    from redis.exceptions import ConnectionError as RedisConnectionError
+
+    from app import main
+
+    class UnavailableRedis:
+        @staticmethod
+        def ping():
+            raise RedisConnectionError("unavailable")
+
+    class RedisClient:
+        @staticmethod
+        def from_url(*_args, **_kwargs):
+            return UnavailableRedis()
+
+    monkeypatch.setattr(main.settings, "environment", "production")
+    monkeypatch.setattr(main, "Redis", RedisClient)
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json()["status"] == "degraded"
+    assert response.json()["redis"] == "unavailable"

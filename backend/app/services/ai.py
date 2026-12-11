@@ -100,6 +100,8 @@ def _mock_caption(request: CaptionRequest) -> CaptionResponse:
 
 def generate_caption(request: CaptionRequest) -> CaptionResponse:
     if not settings.openai_api_key:
+        if settings.environment == "production":
+            raise RuntimeError("AI caption generation is not configured; add OPENAI_API_KEY")
         return _mock_caption(request)
     prompt = {
         "title": request.title,
@@ -138,6 +140,8 @@ def generate_caption(request: CaptionRequest) -> CaptionResponse:
 
 def generate_ideas(request: IdeaRequest) -> IdeaResponse:
     if not settings.openai_api_key:
+        if settings.environment == "production":
+            raise RuntimeError("AI idea generation is not configured; add OPENAI_API_KEY")
         topic = request.topic.strip()
         return IdeaResponse(
             ideas=[
