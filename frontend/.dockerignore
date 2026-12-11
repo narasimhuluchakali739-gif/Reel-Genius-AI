@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+coverage
+*.log
+npm-debug.log*
+tsconfig.tsbuildinfo
+next-env.d.ts.tmp
+.DS_Store

@@ -1,0 +1,25 @@
+{
+  "name": "reelgenius-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "lint": "node scripts/lint.mjs",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.x",
+    "react": "19.3.x",
+    "react-dom": "19.3.x"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.x",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "4.3.x",
+    "typescript": "^5.7.0"
+  }
+}

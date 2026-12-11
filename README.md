@@ -36,7 +36,7 @@ See [architecture and data model](docs/architecture.md) and [deployment guide](d
 
 1. Copy `.env.example` to `.env` and set a unique `SECRET_KEY` (at least 32 characters). Change `POSTGRES_PASSWORD` before sharing the deployment.
 2. Run `docker compose up --build`.
-3. Open [http://localhost:3000](http://localhost:3000). Register an account. API docs are at [http://localhost:8000/docs](http://localhost:8000/docs).
+3. Open [http://localhost:3001](http://localhost:3001). Register an account. API docs are at [http://localhost:8000/docs](http://localhost:8000/docs).
 
 The local Compose configuration sets `MOCK_INTEGRATIONS=true`. Missing API credentials will not prevent account registration, sample YouTube discovery, or mock caption generation. Add the local Instagram demo channel in Settings to exercise scheduled mock publishing; it records a mock job and never contacts Instagram.
 
@@ -59,7 +59,7 @@ In another terminal:
 ```powershell
 Set-Location frontend
 npm install
-npm run dev
+npm run dev -- --port 3001
 ```
 
 For a database-free local preview, leave `DATABASE_URL=sqlite:///./reelgenius.db` in the backend environment. When using PostgreSQL, configure `DATABASE_URL` and run the migration before starting the API. The API calls Redis opportunistically for cache/queue health; start a Redis service for the full scheduler.
