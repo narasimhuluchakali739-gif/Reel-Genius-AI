@@ -115,4 +115,4 @@ Screenshots can be added here after the app is running with sample content. The 
 - Configure and review OAuth redirects, API permissions, Meta app review, and provider rate limits.
 - Use HTTPS at the load balancer, backups, log retention, and monitoring for database, Redis, worker, and SMTP services.
 - Set `ADMIN_EMAILS` to a controlled allowlist before account registration; configured matching users receive the admin role.
-# Reel-Genius-AI
+
